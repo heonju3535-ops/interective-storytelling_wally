@@ -1,0 +1,989 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#000000">
+<title>실존! 월리를 찾아라 서울대 편</title>
+<style>
+  :root {
+    color-scheme: dark;
+    --page: #000;
+    --surface: #141414;
+    --text: #fafafa;
+    --muted: #c4c4c4;
+    --line: #363636;
+    --accent: #ffce73;
+    --gradient: linear-gradient(108deg, #ffda72 6%, #ff83b6 94%);
+    font-family: "Malgun Gothic", "Apple SD Gothic Neo", system-ui, sans-serif;
+    line-height: 1.55;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-width: 280px; background: var(--page); color: var(--text); }
+  [hidden] { display: none !important; }
+  h1, h2, h3, p { margin: 0; }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  button:disabled { cursor: default; opacity: .45; }
+  button:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+  h1:focus, h2:focus { outline: none; }
+  .primary, .plain {
+    min-height: 44px;
+    padding: .62rem 1rem;
+    border: 1px solid transparent;
+    border-radius: .5rem;
+    font-weight: 700;
+  }
+  .primary { background: var(--gradient); color: #161018; }
+  .primary:hover { filter: brightness(1.08); }
+  .plain { border-color: var(--line); background: var(--surface); }
+  .plain:hover { background: #232323; }
+  .intro, .mission {
+    display: grid;
+    min-height: 100svh;
+    align-items: center;
+  }
+  .intro { padding: clamp(1rem, 4vw, 4rem); background: var(--page); color: var(--text); }
+  .intro-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(1rem, 5vw, 5rem);
+    width: min(100%, 1200px);
+    margin: auto;
+    min-height: min(700px, 85svh);
+    padding: clamp(1rem, 4vw, 3.6rem);
+    border: 1px solid var(--line);
+    border-radius: .8rem;
+  }
+  .intro-copy { container-type: inline-size; }
+  .intro h1 {
+    font-size: clamp(2.5rem, 5.7vw, 5.9rem);
+    letter-spacing: -.072em;
+    line-height: 1.09;
+  }
+  .intro h1 span { display: block; }
+  .intro h1 .intro-title { font-size: min(.9em, 15cqi); white-space: nowrap; }
+  .intro h1 .accent, .brand .brand-accent {
+    width: max-content;
+    background: var(--gradient);
+    background-clip: text;
+    color: transparent;
+  }
+  .intro h1 .edition { margin-top: 1.1rem; color: #d5d8db; font-size: .36em; letter-spacing: -.045em; }
+  .intro .primary { margin-top: clamp(1.5rem, 4vw, 3.6rem); min-width: 9rem; }
+  .scope {
+    position: relative;
+    display: grid;
+    place-items: center;
+    aspect-ratio: 1;
+    overflow: hidden;
+    border-radius: .55rem;
+    background:
+      linear-gradient(90deg, transparent calc(50% - 1px), #5c5c5c 50%, transparent calc(50% + 1px)),
+      linear-gradient(transparent calc(50% - 1px), #5c5c5c 50%, transparent calc(50% + 1px)),
+      repeating-linear-gradient(90deg, transparent 0 calc(10% - 1px), #393939 calc(10% - 1px) 10%),
+      repeating-linear-gradient(transparent 0 calc(10% - 1px), #393939 calc(10% - 1px) 10%),
+      #101010;
+    border: 1px solid #5c5c5c;
+  }
+  .scope::before, .scope::after {
+    content: "";
+    display: block;
+    position: absolute;
+    border-radius: 50%;
+    border: 1px solid #929292;
+    width: 76%;
+    aspect-ratio: 1;
+  }
+  .scope::after { width: 54%; border-style: dashed; }
+  .scope-campus { position: absolute; width: 37%; height: 72%; fill: #626262; }
+  .scope-mark {
+    width: 34%;
+    aspect-ratio: 1;
+    border: clamp(4px, 1.2vw, 13px) solid #fff;
+    border-radius: 50%;
+    transform: translate(-7%, -7%);
+    position: relative;
+    z-index: 1;
+    background: rgb(11 11 11 / 15%);
+  }
+  .scope-mark::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: 86%;
+    width: 62%;
+    height: 11%;
+    background: #fff;
+    transform: rotate(45deg);
+    transform-origin: left center;
+    border-radius: 0 4px 4px 0;
+  }
+  .mission { padding: clamp(1rem, 5vw, 4rem); background: var(--page); }
+  .mission-frame {
+    width: min(100%, 780px);
+    margin: auto;
+    padding: clamp(1.25rem, 5vw, 4rem);
+    border: 1px solid var(--line);
+    border-top: .65rem solid #4d4d4d;
+    border-radius: .65rem;
+    background: var(--surface);
+  }
+  .mission p { font-size: clamp(1.15rem, 2.6vw, 1.65rem); line-height: 1.7; word-break: keep-all; }
+  .mission p + p { margin-top: 1rem; }
+  .mission-actions { display: flex; gap: .65rem; flex-wrap: wrap; margin-top: 2.3rem; }
+  .screen-reader-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    clip-path: inset(50%);
+  }
+  .network {
+    width: min(100%, 1440px);
+    min-height: 100svh;
+    display: grid;
+    grid-template-columns: 11.75rem minmax(0, 1fr);
+    margin: 0 auto;
+    background: var(--page);
+  }
+  .sidebar {
+    display: flex;
+    position: sticky;
+    top: 0;
+    align-self: start;
+    min-height: 100svh;
+    flex-direction: column;
+    padding: 1.7rem 1.15rem;
+    border-right: 1px solid var(--line);
+    background: var(--page);
+  }
+  .brand, .nav-link, .person-button {
+    background: none;
+    border: 0;
+    text-align: left;
+  }
+  .brand {
+    align-self: start;
+    padding: 0 .2rem;
+    color: #fff9fd;
+    font-weight: 800;
+    line-height: 1.4;
+    letter-spacing: -.055em;
+    font-size: 1.18rem;
+  }
+  .brand span { display: block; }
+  .nav-menu { display: grid; justify-items: start; gap: .4rem; margin: 1.75rem 0 0 .15rem; }
+  .nav-link {
+    display: grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    padding: 0;
+    border: 1px solid transparent;
+    border-radius: .55rem;
+    color: #f4edf7;
+  }
+  .nav-link:hover { background: #232323; }
+  .nav-link[aria-current="page"] {
+    background: #28221f;
+    border-color: #735444;
+    color: var(--accent);
+  }
+  .nav-icon { position: relative; display: inline-block; width: 22px; height: 22px; }
+  .nav-icon::before, .nav-icon::after { position: absolute; content: ""; display: block; }
+  .icon-home::before { inset: 9px 4px 2px; border: 2px solid; border-top: 0; border-radius: 0 0 2px 2px; }
+  .icon-home::after { width: 10px; height: 10px; border: solid; border-width: 2px 0 0 2px; transform: rotate(45deg); top: 4px; left: 5px; }
+  .icon-video::before { inset: 3px 1px; border: 2px solid; border-radius: 4px; }
+  .icon-video::after { inset: 7px 5px 7px 9px; background: currentColor; clip-path: polygon(0 0, 100% 50%, 0 100%); }
+  .icon-dm::before {
+    inset: 1px;
+    background: currentColor;
+    clip-path: polygon(0 12%, 100% 0, 70% 100%, 48% 64%, 27% 82%, 29% 48%, 0 12%, 17% 19%, 39% 45%, 36% 65%, 50% 52%, 67% 79%, 87% 12%, 17% 19%);
+  }
+  .icon-explore::before { inset: 2px 5px 5px 2px; border: 2px solid; border-radius: 50%; }
+  .icon-explore::after { width: 7px; height: 2px; background: currentColor; transform: rotate(45deg); left: 13px; top: 16px; }
+  .icon-heart::before { inset: 0; content: "♡"; font: 27px/21px Arial, sans-serif; text-align: center; }
+  .icon-plus::before { width: 17px; height: 2px; inset: 10px auto auto 2px; background: currentColor; border-radius: 1px; }
+  .icon-plus::after { width: 2px; height: 17px; inset: 2px auto auto 10px; background: currentColor; border-radius: 1px; }
+  .icon-account { border: 2px solid currentColor; border-radius: 50%; }
+  .icon-account::before { inset: 3px 6px 9px; border: 1.5px solid; border-radius: 50%; }
+  .icon-account::after { inset: 10px 3px 2px; border: 1.5px solid; border-radius: 6px 6px 2px 2px; }
+  .network-main { min-width: 0; padding: clamp(1.4rem, 4vw, 3.1rem); }
+  .view-header { display: flex; align-items: center; gap: .9rem; flex-wrap: wrap; margin-bottom: 1.2rem; }
+  .view-header h1 { font-size: clamp(2rem, 4vw, 3.3rem); line-height: 1.15; letter-spacing: -.065em; }
+  .feed-layout { display: grid; grid-template-columns: minmax(0, 2.55fr) minmax(11rem, 1fr); align-items: start; gap: clamp(1rem, 2.7vw, 2.5rem); }
+  .feed-column { display: grid; gap: 1.15rem; min-width: 0; }
+  .network--feed { height: 100dvh; min-height: 0; overflow: hidden; }
+  .network--feed .network-main { min-height: 0; }
+  .network--feed .feed-layout, .network--feed .feed-column { height: 100%; min-height: 0; }
+  .network--feed .feed-column {
+    container-type: size; align-content: start; grid-template-rows: auto auto; gap: .9rem;
+  }
+  .network--feed .card { width: min(100%, max(10rem, calc(100cqh - 19rem))); }
+  .card .media--square { aspect-ratio: 1; }
+  @media (max-width: 650px) {
+    .network--feed .story-list { gap: .35rem; }
+    .network--feed .story-button { flex: 1 1 0; min-width: 0; font-size: .78rem; }
+    .network--feed .avatar.story { width: clamp(2.25rem, 12vw, 3.6rem); }
+    .network--feed .card-caption { padding: .7rem .85rem; }
+  }
+  .stories-strip { padding: .3rem 0 .72rem; border-bottom: 1px solid var(--line); color: var(--text); }
+  .roster h2 { font-size: 1rem; margin-bottom: .8rem; }
+  .story-list { display: flex; align-items: flex-start; gap: clamp(.65rem, 2.2vw, 1.65rem); overflow-x: auto; padding: .38rem .4rem .62rem; }
+  .story-button {
+    display: grid;
+    justify-items: center;
+    align-content: start;
+    flex: 0 0 clamp(4.6rem, 8vw, 6rem);
+    gap: .55rem;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font-size: .88rem;
+    overflow-wrap: anywhere;
+  }
+  .story-button:hover .avatar { outline: 2px solid var(--accent); outline-offset: 4px; }
+  .avatar {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 2.35rem;
+    aspect-ratio: 1;
+    overflow: hidden;
+    border: 1px solid #a9aa98;
+    border-radius: .48rem;
+    background: #e1e4db;
+    color: #252a32;
+    font-size: .95rem;
+    font-weight: 800;
+  }
+  .avatar img { width: 100%; height: 100%; object-fit: cover; }
+  .avatar.story {
+    width: clamp(3.6rem, 6.15vw, 5.2rem);
+    border: 2px solid #d5a8bc;
+    border-radius: 50%;
+    font-size: 1.15rem;
+  }
+  .avatar.large { width: 5rem; font-size: 1.5rem; }
+  .tone-signal { background: #e1fa70; }
+  .tone-violet { background: #d8c9f2; }
+  .tone-coral { background: #f0c1b5; }
+  .tone-blue { background: #bcd5e6; }
+  .card, .roster, .empty-state {
+    border: 1px solid var(--line);
+    border-radius: .65rem;
+    background: var(--surface);
+  }
+  .card { min-width: 0; overflow: hidden; }
+  .card-header { display: flex; align-items: center; min-height: 62px; padding: .75rem 1rem; }
+  .person-button { display: flex; align-items: center; gap: .62rem; min-height: 44px; padding: .18rem .3rem; border-radius: .38rem; font-weight: 700; }
+  .person-button:hover { background: #232323; }
+  .card-caption { padding: .95rem 1.15rem 1.1rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .media { display: grid; place-items: center; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; background: #161616; }
+  .media img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .placeholder {
+    background:
+      linear-gradient(135deg, transparent 44%, #252525 44% 56%, transparent 56%) center / 100% 100% no-repeat,
+      repeating-linear-gradient(90deg, transparent 0 33px, #2b2b2b 33px 34px),
+      repeating-linear-gradient(transparent 0 33px, #2b2b2b 33px 34px),
+      #181818;
+  }
+  .placeholder-mark {
+    width: 2.8rem;
+    height: 2.1rem;
+    border: 2px solid #aaa;
+    border-radius: .27rem;
+    position: relative;
+    background: #1c1c1c;
+  }
+  .placeholder-mark::before, .placeholder-mark::after { position: absolute; content: ""; display: block; }
+  .placeholder-mark::before { border: solid #aaa; border-width: 2px 2px 0 0; width: .88rem; height: .88rem; transform: rotate(-45deg); left: .45rem; top: .86rem; }
+  .placeholder-mark::after { border-radius: 50%; width: .28rem; height: .28rem; background: #aaa; right: .43rem; top: .44rem; }
+  .roster { padding: 1.05rem; }
+  .roster-list { display: grid; gap: .3rem; }
+  .roster .person-button { width: 100%; }
+  .subview { max-width: 860px; }
+  .subview.post-view { max-width: 680px; }
+  .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .85rem; }
+  .grid-card { overflow: hidden; background: var(--surface); border: 1px solid var(--line); border-radius: .5rem; padding: 0; text-align: left; }
+  .grid-card:hover { box-shadow: 0 0 0 2px #d5a8bc; }
+  .grid-card .media { aspect-ratio: 4 / 3; }
+  .grid-card .media--square { aspect-ratio: 1; }
+  .grid-label { display: block; padding: .7rem .75rem; color: var(--muted); font-size: .88rem; }
+  .profile { display: flex; align-items: center; gap: 1.1rem; padding-block: 1.25rem; margin-bottom: 1.3rem; flex-wrap: wrap; }
+  .profile h2 { font-size: 1.4rem; }
+  .profile p { color: var(--muted); }
+  .profile-story-button { display: grid; padding: 0; border-radius: 50%; }
+  .avatar.profile-avatar { border-radius: 50%; }
+  .profile-post-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(.35rem, 1.2vw, .85rem); }
+  .profile-post-grid .media, .profile-post-slot { aspect-ratio: 1; }
+  .profile-post-grid .media { position: relative; }
+  .profile-post-grid .media img { position: absolute; inset: 0; }
+  .post-view .wally-post .media { aspect-ratio: auto; }
+  .post-view .wally-post .media img { height: auto; }
+  .card-caption a { color: var(--accent); text-underline-offset: .17em; }
+  .profile-post-slot { border: 1px solid var(--line); border-radius: .5rem; background: #181818; }
+  .story-profile-link {
+    display: inline-flex; align-items: center; gap: .6rem;
+    padding: 0; border: 0; border-radius: .4rem; background: transparent;
+  }
+  .story-profile-link:hover .story-profile-name { text-decoration: underline; text-underline-offset: .2em; }
+  .section-heading { margin-bottom: .75rem; font-size: 1.15rem; }
+  .empty-state { padding: clamp(1rem, 4vw, 2.5rem); color: var(--muted); }
+  .story-dialog {
+    width: min(29rem, calc(100% - 1.4rem));
+    max-height: calc(100% - 1.4rem);
+    padding: 0;
+    border: 1px solid #505050;
+    border-radius: .75rem;
+    overflow: auto;
+    background: var(--surface);
+    color: var(--text);
+  }
+  .story-dialog::backdrop { background: rgb(21 24 27 / .8); }
+  .story-head { padding: .85rem 1rem; }
+  .story-progress { display: flex; gap: .3rem; margin-bottom: .7rem; }
+  .story-progress span { flex: 1; height: 4px; border-radius: 4px; background: #7c838b; }
+  .story-progress .read { background: var(--gradient); }
+  .story-author { display: flex; align-items: center; gap: .6rem; }
+  .story-author h2 { font-size: 1.05rem; margin-right: auto; }
+  .story-dialog .plain { background: #292929; color: var(--text); border-color: #666; }
+  .story-dialog .plain:hover { background: #383838; }
+  .story-dialog button:focus-visible { outline-color: var(--accent); }
+  .sidebar button:focus-visible, .stories-strip button:focus-visible { outline-color: var(--accent); }
+  .sidebar .nav-link[aria-current="page"]:focus-visible { outline-offset: 3px; }
+  .intro button:focus-visible { outline-color: var(--text); }
+  .story-slide { display: grid; place-items: center; min-height: clamp(12rem, 42vh, 24rem); padding: 1rem; background: #1b1b1b; text-align: center; }
+  .story-slide img { width: 100%; max-height: 48vh; object-fit: contain; }
+  .story-slide p { white-space: pre-wrap; overflow-wrap: anywhere; max-width: 100%; padding: .65rem; }
+  .story-slide .story-empty { color: #d8dce2; }
+  .story-controls { display: flex; align-items: center; justify-content: space-between; gap: .6rem; padding: .85rem 1rem; }
+  .story-dialog--portrait {
+    width: min(25rem, calc(100% - 1.4rem), calc((100dvh - 1.4rem) * .5625));
+    aspect-ratio: 9 / 16;
+    overflow: hidden;
+    background: #1b1b1b;
+    container-type: inline-size;
+  }
+  .story-dialog--portrait .story-slide {
+    position: absolute;
+    inset: 0;
+    display: block;
+    min-height: 0;
+    padding: 0;
+  }
+  .story-dialog--portrait .story-slide img { display: block; height: 100%; max-height: none; }
+  .story-dialog--portrait .story-head {
+    position: absolute;
+    inset: 0 0 auto;
+    padding: .75rem .9rem 1.8rem;
+    background: linear-gradient(rgb(18 13 10 / .68), transparent);
+  }
+  .story-dialog--portrait .story-author h2 { margin-right: 0; }
+  .avatar.story-portrait-avatar {
+    width: 2rem;
+    border-radius: 50%;
+    border-color: var(--accent);
+    font-size: .8rem;
+  }
+  .story-time {
+    margin-right: auto;
+    color: #fff;
+    font-size: .78rem;
+    font-weight: 300;
+    white-space: nowrap;
+  }
+  .story-dialog--portrait .story-close {
+    min-height: 38px;
+    padding: .3rem .65rem;
+    border-radius: .65rem;
+    border-color: rgb(255 255 255 / .35);
+    background: rgb(25 19 16 / .62);
+    font-size: .77rem;
+    white-space: nowrap;
+  }
+  .story-pictograms {
+    position: absolute;
+    inset: auto 0 0;
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: .35rem;
+    padding: 1.5rem clamp(.5rem, 4cqi, 1rem) .85rem;
+    background: linear-gradient(transparent, rgb(18 13 10 / .84));
+    color: #fff;
+  }
+  .story-pictogram-group { display: flex; gap: clamp(.27rem, 3cqi, .85rem); }
+  .story-pictogram {
+    display: grid;
+    justify-items: center;
+    gap: .25rem;
+    font-size: clamp(.57rem, 3cqi, .73rem);
+    line-height: 1.2;
+    white-space: nowrap;
+  }
+  .story-pictogram svg { display: block; width: clamp(1rem, 6cqi, 1.5rem); aspect-ratio: 1; }
+  .story-pictogram--activity svg { color: var(--accent); }
+  .story-repost { margin: .22rem 0 0 2.6rem; color: #fff; font-size: .75rem; }
+  .story-close-friends {
+    display: grid; place-items: center; margin-inline-start: auto;
+    width: 2.25rem; height: 1.5rem; flex-shrink: 0; border-radius: 999px; background: #16864a;
+  }
+  .story-close-friends::before {
+    content: ""; width: .9rem; aspect-ratio: 1; background: #fff;
+    clip-path: polygon(50% 0%, 64% 32%, 100% 38%, 73% 63%, 80% 100%, 50% 82%, 20% 100%, 27% 63%, 0% 38%, 36% 32%);
+  }
+  .story-dialog--portrait .story-controls {
+    position: absolute; inset: auto .8rem 3.8rem;
+    padding: .25rem; border-radius: .55rem; background: rgb(25 19 16 / .74); font-size: .75rem;
+  }
+  .story-dialog--portrait .story-controls .plain { min-height: 36px; padding: .25rem .55rem; }
+  @media (max-width: 970px) {
+    .network { grid-template-columns: 10.25rem minmax(0, 1fr); }
+    .sidebar { padding-inline: .9rem; }
+    .feed-layout { grid-template-columns: minmax(0, 1fr); }
+    .roster { display: none; }
+  }
+  @media (max-width: 650px) {
+    .intro-layout { grid-template-columns: 1fr; min-height: 0; padding: 1.25rem; }
+    .scope { order: -1; width: min(100%, 15rem); }
+    .network { grid-template-columns: 3.2rem minmax(0, 1fr); grid-template-rows: auto 1fr; }
+    .sidebar { display: contents; }
+    .brand { grid-column: 1 / -1; padding: .7rem .85rem; width: 100%; border-bottom: 1px solid var(--line); }
+    .brand span { display: inline; }
+    .brand .brand-accent { margin-right: .23em; }
+    .nav-menu { align-self: start; position: sticky; top: 0; margin: .38rem 0; justify-items: center; gap: .18rem; }
+    .nav-link { width: 44px; height: 44px; }
+    .network-main { padding: .9rem .8rem .9rem .45rem; }
+    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .55rem; }
+    .profile-post-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+</style>
+</head>
+<body>
+<main id="intro" class="intro">
+  <div class="intro-layout">
+    <div class="intro-copy">
+      <h1 tabindex="-1" aria-label="실존! 월리를 찾아라 서울대 편"><span class="accent">실존!</span> <span class="intro-title">월리를 찾아라</span> <span class="edition">서울대 편</span></h1>
+      <button class="primary" type="button" id="start-game">게임시작</button>
+    </div>
+    <div class="scope" aria-hidden="true">
+      <svg class="scope-campus" viewBox="285 510 560 1140" focusable="false">
+        <path d="M480 530 660 563 650 574 657 599 643 611 653 622 648 636 663 652 680 662
+          690 769 Q693 785 706 774 L704 748 701 666 708 576 808 590 820 637 828 710
+          791 831 762 866 754 973 704 1034 628 1283 615 1301 569 1327 505 1577
+          472 1624 425 1631 366 1615 343 1577 372 1422 377 1388 368 1377 382 1342
+          376 1296 382 1253 366 1220 333 1170 308 1108 307 1070 294 1006 299 988
+          328 963 350 935 Q362 920 355 884 L340 828 329 782 325 764 330 736 306 666
+          324 664 372 641 436 593 464 556 Z"/>
+      </svg>
+      <div class="scope-mark"></div>
+    </div>
+  </div>
+</main>
+
+<main id="mission" class="mission" hidden>
+  <section class="mission-frame">
+    <p tabindex="-1">서울대에서 정서심리학을 공부하는 석사과정생 월리가 심리학과 리서치데이를 앞두고 사라졌다. 인스타그램의 게시물과 스토리를 살펴보고, 사건의 전말과 월리가 지금 어디에 있는지 알아내라.</p>
+    <p>‘팔로우 요청’으로 표시된 계정의 게시물과 스토리를 보려면, 먼저 캠퍼스에서 그 계정의 주인을 찾아야 한다.</p>
+    <div class="mission-actions">
+      <button class="primary" type="button" id="find-wally">월리 찾기</button>
+    </div>
+  </section>
+</main>
+
+<div id="network" class="network" hidden>
+  <aside class="sidebar">
+    <button class="brand" type="button" id="brand-home" aria-label="실존! 월리를 찾아라 홈"><span class="brand-accent">실존!</span><span>월리를 찾아라</span></button>
+    <nav class="nav-menu" aria-label="피드 메뉴">
+      <button class="nav-link" type="button" data-view="feed" aria-label="홈" title="홈"><i class="nav-icon icon-home" aria-hidden="true"></i></button>
+      <button class="nav-link" type="button" data-view="videos" aria-label="동영상" title="동영상"><i class="nav-icon icon-video" aria-hidden="true"></i></button>
+      <button class="nav-link" type="button" data-view="dm" aria-label="DM" title="DM"><i class="nav-icon icon-dm" aria-hidden="true"></i></button>
+      <button class="nav-link" type="button" data-view="explore" aria-label="돋보기" title="돋보기"><i class="nav-icon icon-explore" aria-hidden="true"></i></button>
+      <button class="nav-link" type="button" data-view="notices" aria-label="알림" title="알림"><i class="nav-icon icon-heart" aria-hidden="true"></i></button>
+      <button class="nav-link" type="button" data-view="compose" aria-label="새 게시물" title="새 게시물"><i class="nav-icon icon-plus" aria-hidden="true"></i></button>
+      <button class="nav-link" type="button" data-view="account" aria-label="내 계정" title="내 계정"><i class="nav-icon icon-account" aria-hidden="true"></i></button>
+    </nav>
+  </aside>
+  <main id="network-main" class="network-main"></main>
+</div>
+
+<dialog id="story-dialog" class="story-dialog" aria-label="스토리"></dialog>
+
+<script>
+"use strict";
+
+// 사진과 글은 여기에서 수정합니다. image에는 상대 경로나 data URL을 넣을 수 있습니다.
+// feed와 explore 배열의 ID 순서가 해당 화면의 게시물 순서입니다.
+const WALLY_STORY = {
+  image: "assets/wally-story-01-hannah.png",
+  imageAlt: "커다란 바퀴에 올라선 사람. 일-연구-일-연구-일... 힘들다. @hannah",
+  time: "23시간 전"
+};
+
+const CONTENT = {
+  people: {
+    snu_edu: {"name":"snu_edu","initials":"교","avatar":"","bio":"","tone":"signal"},
+    snu_psy: {"name":"snu_psy","initials":"심","avatar":"","bio":"","tone":"blue"},
+    snu_film: {"name":"snu_film","initials":"영","avatar":"","bio":"","tone":"coral"},
+    wally:  { name: "wally", initials: "월", avatar: "", bio: "", tone: "signal", postSlots: 9 },
+    friend1:{ name: "junee", initials: "1", avatar: "", bio: "", tone: "violet" },
+    friend2:{ name: "hannah", initials: "2", avatar: "", bio: "", tone: "coral" },
+    friend3:{ name: "noy", initials: "3", avatar: "", bio: "", tone: "blue" },
+    me:     { name: "내 계정", initials: "나", avatar: "", bio: "", tone: "neutral" }
+  },
+  posts: {
+    eduSnack: {"author":"snu_edu","image":"assets/explore-education-snack.png","imageAlt":"서울대학교 사범대학 학생회. 2026-2학기 기말고사 간식사업. 기간 2026.12.07, 장소 사범대학 11동 앞 광장.","square":true,"text":""},
+    psyResearchDay: {"author":"snu_psy","image":"assets/explore-psych-research-day.png","imageAlt":"서울대학교 심리학과 학생회. 2026 심리학과 리서치데이. 기간 2026.12.07, 장소 아시아연구소 201호. 행사 시작 전 201호 앞에서 버거운버거 배부.","square":true,"text":""},
+    filmSchedule: {"author":"snu_film","image":"assets/explore-film-schedule.png","imageAlt":"서울대학교 영화동아리. 26-2학기 12/7 촬영 일정. 07시~10시 아시아연구소, 10시~14시 경영대학 58동.","square":true,"text":""},
+    report1: {
+      author: "friend1",
+      image: "assets/friend1-post-psychology-feed.png",
+      imageAlt: "회색 벽의 Psychology 간판과 그 아래 장식된 트리",
+      square: true,
+      text: "심리학과 리서치데이 행사 2시간 전, 언어심리학 랩 포스터가 사라졌다."
+    },
+    wally1: {"author":"wally","image":"assets/wally-post-education.png","imageAlt":"사범대 건물 앞에서 찍은 셀카","text":"사범대 컵밥 맛있다! @junee"},
+    wally2: {"author":"wally","image":"assets/wally-post-office.png","imageAlt":"학과 사무실에서 카메라를 보며 브이 하는 친구","text":"학과 사무실에서 친구랑"},
+    wally3: {"author":"wally","image":"assets/wally-post-phu-quoc.png","imageAlt":"푸꾸옥에서 찍은 물 위의 흰 꽃","text":"2025. 12.16~2025.12.20 푸꾸옥 여행"},
+    wally4: {"author":"wally","image":"assets/wally-post-research-day.png","imageAlt":"리서치데이 준비위원 단체사진","text":"리서치데이 준비팀 파이팅 @hannah"},
+    wally5: {"author":"wally","image":"assets/wally-post-library.png","imageAlt":"도서관 책장","text":"도서관에 오면 마음이 편안해진다"},
+    wally6: {"author":"wally","image":"assets/wally-post-lab.png","imageAlt":"창가에 놓인 연구실 책상","text":"연구는 정말 어렵다. 잘하고 싶은데... 노력하다 보면 잘 하게 되겠지!"},
+    wally7: {"author":"wally","image":"assets/wally-post-business.png","imageAlt":"경영대 건물 앞","text":"경영대 복수전공 끝!"},
+    wally8: {"author":"wally","image":"assets/wally-post-film.png","imageAlt":"교내 영화 촬영 현장의 모니터","text":"영화가좋다 @noy"},
+    wally9: {"author":"wally","image":"assets/wally-post-meal.png","imageAlt":"밥과 찌개, 계란찜","text":""},
+  },
+  stories: {
+    wally: [WALLY_STORY],
+    friend1: [{
+      image: "assets/friend1-story-01-captioned.png",
+      imageAlt: "멀리서 포스터에 손을 대는 사람을 찍은 사진. 시험공부를 하고 산책하다가 포스터를 떼는 모습을 봤고, 한 명이 더 있었던 것 같다는 목격담.",
+      time: "30분 전"
+    }],
+    friend2: [{ ...WALLY_STORY, repostFrom: "wally" }, {
+      image: "assets/friend2-story-close-friends.png",
+      imageAlt: "준비회의 때 월리와 언어심리학 랩 사람들이 포스터 배치 때문에 부딪혔다. 그래도 월리가 일부러 찢었을 것 같지는 않아 마음이 불편하다는 글.",
+      closeFriends: true
+    }],
+    friend3: [
+      { image: "assets/friend3-story-card-01.png", imageAlt: "이번 영화 미리보기. 회색 줄무늬 상의를 입은 사람이 복도를 지나가고, 왼쪽 뒤에서 거치대가 포스터 쪽으로 기울어 종이 모서리가 들려 있다." },
+      { image: "assets/friend3-story-card-02.png", imageAlt: "같은 복도에서 앞사람이 오른쪽으로 이동했다. 왼쪽 뒤에서 빨간 줄무늬 상의를 입은 사람이 포스터에 손을 대고 있고 거치대는 바닥에 놓여 있다." },
+      { image: "assets/friend3-story-card-03.png", imageAlt: "앞사람이 화면 오른쪽에 있다. 왼쪽 뒤에는 빈 게시판과 넘어진 거치대가 보이고, 빨간 줄무늬 상의를 입은 사람과 다른 한 사람이 포스터를 들고 멀어진다." }
+    ]
+  },
+  feed: ["report1"],
+  explore: ["eduSnack","psyResearchDay","filmSchedule"],
+  storyOrder: ["wally", "friend1", "friend2", "friend3"],
+  directory: ["wally", "friend1", "friend2", "friend3"],
+  self: "me"
+};
+
+const EMPTY_VIEWS = {
+  videos: { title: "동영상", message: "동영상이 없습니다." },
+  dm: { title: "DM", message: "열람할 메시지가 없습니다." },
+  notices: { title: "알림", message: "알림이 없습니다." },
+  compose: { title: "새 게시물", message: "게시 기능 준비 중." }
+};
+
+const intro = document.querySelector("#intro");
+const mission = document.querySelector("#mission");
+const network = document.querySelector("#network");
+const panel = document.querySelector("#network-main");
+const dialog = document.querySelector("#story-dialog");
+const navLinks = document.querySelectorAll("[data-view]");
+let shownSurface = null;
+let storyOpener = null;
+
+function element(tag, className, text) {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (text !== undefined) node.textContent = text;
+  return node;
+}
+
+function button(label, className, action) {
+  const node = element("button", className, label);
+  node.type = "button";
+  node.addEventListener("click", action);
+  return node;
+}
+
+function image(source, description) {
+  const node = element("img");
+  node.src = source;
+  node.alt = description || "";
+  return node;
+}
+
+function avatar(id, size) {
+  const person = CONTENT.people[id];
+  const node = element("span", "avatar tone-" + person.tone + (size ? " " + size : ""));
+  node.setAttribute("aria-hidden", "true");
+  node.append(person.avatar ? image(person.avatar, "") : document.createTextNode(person.initials));
+  return node;
+}
+
+function go(path) {
+  if (location.hash === path) return;
+  history.pushState({ previous: location.hash || "#/intro" }, "", path);
+  render();
+}
+
+function returnToPrevious(fallback) {
+  if (history.state && history.state.previous) history.back();
+  else go(fallback);
+}
+
+function personButton(id) {
+  const control = button(undefined, "person-button", () => go("#/profile/" + id));
+  control.append(avatar(id, "profile-avatar"), element("span", "", CONTENT.people[id].name));
+  return control;
+}
+
+function media(post) {
+  const node = element("div", "media" + (post.square ? " media--square" : "") + (post.image ? "" : " placeholder"));
+  if (post.image) node.append(image(post.image, post.imageAlt));
+  else {
+    node.setAttribute("aria-hidden", "true");
+    node.append(element("span", "placeholder-mark"));
+  }
+  return node;
+}
+
+function postCard(id) {
+  const post = CONTENT.posts[id];
+  const card = element("article", post.author === "wally" ? "card wally-post" : "card");
+  const header = element("header", "card-header");
+  header.append(personButton(post.author));
+  card.append(header, media(post));
+  if (post.text) {
+    const caption = element("p", "card-caption");
+    for (const part of post.text.split(/(@[a-z\d_]+)/gi)) {
+      const account = part.startsWith("@") && Object.keys(CONTENT.people)
+        .find(id => "@" + CONTENT.people[id].name === part);
+      if (account) {
+        const link = element("a", "", part);
+        link.href = "#/profile/" + account;
+        link.addEventListener("click", event => {
+          if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+          event.preventDefault();
+          go(link.getAttribute("href"));
+        });
+        caption.append(link);
+      } else caption.append(document.createTextNode(part));
+    }
+    card.append(caption);
+  }
+  return card;
+}
+
+function postGrid(ids, slots = 0) {
+  const grid = element("div", slots ? "grid profile-post-grid" : "grid");
+  for (const id of ids) {
+    const post = CONTENT.posts[id];
+    const author = CONTENT.people[post.author].name;
+    const control = button(undefined, "grid-card", () => go("#/post/" + id));
+    control.setAttribute("aria-label", slots && post.imageAlt ? post.imageAlt + " 게시물 보기" : author + " 게시물 보기");
+    control.append(media(post));
+    if (!slots) control.append(element("span", "grid-label", author));
+    grid.append(control);
+  }
+  for (let i = ids.length; i < slots; i += 1) {
+    const slot = element("div", "profile-post-slot");
+    slot.setAttribute("aria-hidden", "true");
+    grid.append(slot);
+  }
+  return grid;
+}
+
+function heading(title, withBack = false) {
+  const header = element("header", "view-header");
+  const titleNode = element("h1", "", title);
+  titleNode.tabIndex = -1;
+  if (withBack) header.append(button("뒤로", "plain", () => returnToPrevious("#/feed")));
+  header.append(titleNode);
+  return header;
+}
+
+function openStory(id, opener) {
+  storyOpener = opener;
+  const previous = location.hash || "#/feed";
+  history.pushState({ previous }, "", "#/story/" + id + "/0");
+  render();
+}
+
+function feed() {
+  const layout = element("div", "feed-layout");
+  const column = element("div", "feed-column");
+  const strip = element("section", "stories-strip");
+  const list = element("div", "story-list");
+  for (const id of CONTENT.storyOrder) {
+    if (!CONTENT.stories[id]?.length) continue;
+    const person = CONTENT.people[id];
+    const control = button(undefined, "story-button", () => openStory(id, control));
+    control.setAttribute("aria-label", person.name + " 스토리 보기");
+    control.append(avatar(id, "story"), element("span", "", person.name));
+    list.append(control);
+  }
+  strip.setAttribute("aria-label", "스토리");
+  strip.append(list);
+  column.append(strip, ...CONTENT.feed.map(postCard));
+
+  const directory = element("aside", "roster");
+  const people = element("div", "roster-list");
+  people.append(...CONTENT.directory.map(personButton));
+  directory.append(element("h2", "", "인물"), people);
+
+  layout.append(column, directory);
+  const title = element("h1", "screen-reader-only", "홈 피드");
+  title.tabIndex = -1;
+  panel.replaceChildren(title, layout);
+}
+
+function profile(id, own) {
+  const person = CONTENT.people[id];
+  const view = element("section", "subview");
+  const card = element("div", "profile");
+  const identity = element("div");
+  identity.append(element("h2", "", person.name));
+  if (person.bio) identity.append(element("p", "", person.bio));
+  const picture = avatar(id, "large profile-avatar");
+  if (CONTENT.stories[id]?.length) {
+    const control = button(undefined, "profile-story-button", () => openStory(id, control));
+    control.setAttribute("aria-label", person.name + " 스토리 보기");
+    control.append(picture);
+    card.append(control);
+  } else {
+    card.append(picture);
+  }
+  card.append(identity);
+  const posts = Object.keys(CONTENT.posts).filter(postId => {
+    const post = CONTENT.posts[postId];
+    return post.author === id && (!person.postSlots || post.image || (post.text && post.text !== "게시물 준비 중"));
+  });
+  view.append(card, element("h2", "section-heading", "게시물"));
+  view.append(posts.length || person.postSlots ? postGrid(posts, person.postSlots) : element("p", "empty-state", "게시물이 없습니다."));
+  panel.replaceChildren(heading(own ? "내 계정" : person.name + " 프로필", !own), view);
+}
+
+function renderNetwork(view, id) {
+  for (const link of navLinks) {
+    if (link.dataset.view === view) link.setAttribute("aria-current", "page");
+    else link.removeAttribute("aria-current");
+  }
+
+  if (Object.hasOwn(EMPTY_VIEWS, view)) {
+    const { title, message } = EMPTY_VIEWS[view];
+    const area = element("section", "subview");
+    area.append(element("p", "empty-state", message));
+    panel.replaceChildren(heading(title), area);
+    return;
+  }
+
+  switch (view) {
+    case "profile":
+      profile(id, false);
+      break;
+    case "account":
+      profile(CONTENT.self, true);
+      break;
+    case "explore": {
+      const area = element("section", "subview");
+      area.append(postGrid(CONTENT.explore));
+      panel.replaceChildren(heading("돋보기"), area);
+      break;
+    }
+    case "post": {
+      const area = element("section", "subview post-view");
+      area.append(postCard(id));
+      panel.replaceChildren(heading("게시물", true), area);
+      break;
+    }
+    default:
+      feed();
+  }
+}
+
+function parse(path) {
+  const [view, id, frame] = path.replace(/^#\//, "").split("/");
+  if (["intro", "mission", "feed", "explore", "account"].includes(view) || Object.hasOwn(EMPTY_VIEWS, view)) return { view };
+  if (view === "profile" && Object.hasOwn(CONTENT.people, id)) return { view, id };
+  if (view === "post" && Object.hasOwn(CONTENT.posts, id)) return { view, id };
+  if (view === "story" && Object.hasOwn(CONTENT.stories, id) && CONTENT.stories[id].length) {
+    const index = Number(frame);
+    const last = CONTENT.stories[id].length - 1;
+    return { view, id, index: Number.isInteger(index) && index >= 0 && index <= last ? index : 0 };
+  }
+  return { view: path ? "feed" : "intro" };
+}
+
+function moveStory(id, index) {
+  if (index < 0 || index >= CONTENT.stories[id].length) return;
+  history.replaceState(history.state, "", "#/story/" + id + "/" + index);
+  render();
+}
+
+function closeStory() {
+  returnToPrevious("#/feed");
+}
+
+function storyPictogram(label, drawing, className = "") {
+  const item = element("span", "story-pictogram" + className);
+  const namespace = "http://www.w3.org/2000/svg";
+  const icon = document.createElementNS(namespace, "svg");
+  icon.setAttribute("viewBox", "0 0 24 24");
+  icon.setAttribute("aria-hidden", "true");
+  icon.setAttribute("fill", "none");
+  icon.setAttribute("stroke", "currentColor");
+  icon.setAttribute("stroke-width", "1.65");
+  icon.setAttribute("stroke-linecap", "round");
+  icon.setAttribute("stroke-linejoin", "round");
+  const shape = document.createElementNS(namespace, "path");
+  shape.setAttribute("d", drawing);
+  icon.append(shape);
+  item.append(icon, element("span", "", label));
+  return item;
+}
+
+function storyPictograms() {
+  const row = element("div", "story-pictograms");
+  const right = element("div", "story-pictogram-group");
+  right.append(
+    storyPictogram("공유", "M3 10.5 21 4l-6.5 17-3.3-7.2L3 10.5Zm8.2 3.3L21 4"),
+    storyPictogram("하이라이트", "M5.5 3.5h13v17l-6.5-4-6.5 4v-17ZM9 9h6m-3-3v6"),
+    storyPictogram("더 보기", "M5 12h.01m6.99 0h.01m6.99 0h.01")
+  );
+  row.append(
+    storyPictogram("활동", "M15.5 8a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0ZM4.5 20a7.5 7.5 0 0 1 15 0H4.5Z", " story-pictogram--activity"),
+    right
+  );
+  return row;
+}
+
+function showStory(id, index) {
+  const frames = CONTENT.stories[id];
+  const current = frames[index];
+  const portrait = frames.every(frame => Boolean(frame.image));
+  dialog.classList.toggle("story-dialog--portrait", portrait);
+  const activeControl = document.activeElement?.dataset.storyControl;
+  const head = element("div", "story-head");
+  const progress = element("div", "story-progress");
+  progress.setAttribute("aria-hidden", "true");
+  frames.forEach((_, position) => progress.append(element("span", position <= index ? "read" : "")));
+
+  const author = element("div", "story-author");
+  const close = button("닫기", portrait ? "plain story-close" : "plain", closeStory);
+  close.dataset.storyControl = "close";
+  const profileAvatar = avatar(id, portrait ? "story-portrait-avatar" : undefined);
+  const storyName = element("h2", "", CONTENT.people[id].name);
+  if (id === "wally") {
+    const link = button(undefined, "story-profile-link", () => go("#/profile/" + id));
+    link.setAttribute("aria-label", CONTENT.people[id].name + " 프로필 보기");
+    link.append(profileAvatar, element("span", "story-profile-name", CONTENT.people[id].name));
+    storyName.replaceChildren(link);
+    author.append(storyName);
+  } else {
+    author.append(profileAvatar, storyName);
+  }
+  if (current.time) author.append(element("span", "story-time", current.time));
+  if (current.closeFriends) {
+    const badge = element("span", "story-close-friends");
+    badge.setAttribute("role", "img");
+    badge.setAttribute("aria-label", "친한 친구 스토리");
+    author.append(badge);
+  }
+  author.append(close);
+  head.append(progress, author);
+  if (current.repostFrom) head.append(element("p", "story-repost", "↻ " + CONTENT.people[current.repostFrom].name + " 스토리"));
+
+  const slide = element("div", "story-slide");
+  if (current.image) slide.append(image(current.image, current.imageAlt));
+  if (current.text) slide.append(element("p", "", current.text));
+  if (!current.image && !current.text) slide.append(element("p", "story-empty", "스토리 준비 중"));
+
+  if (portrait) dialog.replaceChildren(slide, head, storyPictograms());
+  else dialog.replaceChildren(head, slide);
+  if (!portrait || frames.length > 1) {
+    const controls = element("div", "story-controls");
+    const previous = button("이전", "plain", () => moveStory(id, index - 1));
+    previous.dataset.storyControl = "previous";
+    previous.disabled = index === 0;
+    const next = button("다음", "plain", () => moveStory(id, index + 1));
+    next.dataset.storyControl = "next";
+    next.disabled = index + 1 === frames.length;
+    const count = element("span", "", (index + 1) + " / " + frames.length);
+    count.setAttribute("role", "status");
+    controls.append(previous, count, next);
+    dialog.append(controls);
+  }
+
+  if (!dialog.open) {
+    dialog.showModal();
+    close.focus();
+  } else {
+    const matchingControl = [...dialog.querySelectorAll("button")].find(control => control.dataset.storyControl === activeControl);
+    (matchingControl && !matchingControl.disabled ? matchingControl : close).focus();
+  }
+}
+
+function render() {
+  const route = parse(location.hash);
+  const showingStory = route.view === "story";
+  const surface = showingStory ? parse(history.state?.previous || "#/feed") : route;
+  const key = surface.view + "/" + (surface.id || "");
+  const surfaceChanged = key !== shownSurface;
+
+  if (surfaceChanged) {
+    intro.hidden = surface.view !== "intro";
+    mission.hidden = surface.view !== "mission";
+    network.hidden = !intro.hidden || !mission.hidden;
+    network.classList.toggle("network--feed", surface.view === "feed");
+    if (!network.hidden) renderNetwork(surface.view, surface.id);
+    shownSurface = key;
+    window.scrollTo(0, 0);
+  }
+
+  if (showingStory) {
+    showStory(route.id, route.index);
+    return;
+  }
+  if (dialog.open) {
+    dialog.close();
+    if (storyOpener?.isConnected) storyOpener.focus();
+    storyOpener = null;
+  }
+  if (surfaceChanged) {
+    const current = !intro.hidden ? intro : !mission.hidden ? mission : panel;
+    current.querySelector(current === mission ? "p[tabindex]" : "h1")?.focus({ preventScroll: true });
+  }
+}
+
+document.querySelector("#start-game").addEventListener("click", () => go("#/mission"));
+document.querySelector("#find-wally").addEventListener("click", () => go("#/feed"));
+document.querySelector("#brand-home").addEventListener("click", () => go("#/feed"));
+for (const link of navLinks) link.addEventListener("click", () => go("#/" + link.dataset.view));
+
+dialog.addEventListener("cancel", event => {
+  event.preventDefault();
+  closeStory();
+});
+dialog.addEventListener("click", event => {
+  if (event.target === dialog) closeStory();
+});
+dialog.addEventListener("keydown", event => {
+  if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+  const route = parse(location.hash);
+  if (route.view !== "story") return;
+  event.preventDefault();
+  moveStory(route.id, route.index + (event.key === "ArrowRight" ? 1 : -1));
+});
+window.addEventListener("popstate", render);
+window.addEventListener("hashchange", render);
+render();
+</script>
+</body>
+</html>
